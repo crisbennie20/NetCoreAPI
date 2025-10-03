@@ -21,7 +21,5 @@ public partial class TicketTag
     [Unicode(false)]
     public string Tag { get; set; } = null!;
 
-    [ForeignKey("TicketId")]
-    [InverseProperty("TicketTags")]
-    public virtual Ticket Ticket { get; set; } = null!;
+   
 }

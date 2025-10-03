@@ -15,16 +15,19 @@ namespace NetCoreAPI.Services
             _logger = logger;
         }
 
-        public async Task<Ticket> SaveTicketAsync(FreshdeskWebhookPayload payload)
+        public async Task<Ticket> SaveTicketAsync(TicketDTO payload)
         {
             var ticket = new Ticket
             {
-                ExternalTicketId = payload.Ticket.Id,
-                Subject = payload.Ticket.Subject,
-                Description = payload.Ticket.Description,
-                Status = payload.Ticket.Status,
-                Priority = payload.Ticket.Priority,
-                
+                FreshdeskTicketID = payload.TicketId,
+                Subject = payload.Subject,
+                Description = payload.Description,
+                Status = payload.Status,
+                Priority = payload.Priority,
+                CustomerEmail = payload.TicketContactEmail,
+                CustomerName = payload.TicketContactName
+
+
             };
 
             _context.Tickets.Add(ticket);

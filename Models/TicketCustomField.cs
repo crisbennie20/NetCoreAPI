@@ -25,7 +25,5 @@ public partial class TicketCustomField
     [Unicode(false)]
     public string? FieldValue { get; set; }
 
-    [ForeignKey("TicketId")]
-    [InverseProperty("TicketCustomFields")]
-    public virtual Ticket Ticket { get; set; } = null!;
+    
 }

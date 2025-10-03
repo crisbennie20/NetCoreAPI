@@ -21,7 +21,5 @@ public partial class TicketCcEmail
     [Unicode(false)]
     public string Email { get; set; } = null!;
 
-    [ForeignKey("TicketId")]
-    [InverseProperty("TicketCcEmails")]
-    public virtual Ticket Ticket { get; set; } = null!;
+   
 }
